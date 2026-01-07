@@ -1,0 +1,19 @@
+<style scoped>
+
+</style>
+
+<template>
+    <div class="card h-100 shadow-sm">
+        <img :src="user.image" class="card-img-top" alt="User Image">
+        <div class="card-body">
+            <h5 class="card-tittle">{{ user.firstName }} {{ user.lastName }}</h5>0
+            <p class="card-text text-muted">Age: {{ user.age }} | {{ user.gender }}</p>
+            <p><strong>Email:</strong>{{ user.email }}</p>
+            <NuxtLink :to="`/users/${user.id}`" class="btn btn-primary">View Profile</NuxtLink>
+        </div>
+    </div>
+</template>
+
+<script setup>
+    const { user } = defineProps(['user']);
+</script>
