@@ -10,14 +10,17 @@
       <h1>Home page</h1>
     </div>
     <Alert color="primary" class="d-flex justify-content-center align-items-center">
-      A simple primary alert—check it out!
+      {{ data.message }}
     </Alert>
 
     <NuxtPage />
   </div>
 </template>
 
-<script setup lang="ts">
-
+<script setup>
+  const { data } = await useFetch('/api/example', {
+    method: 'post',
+    body: { name: 'Alex', id: 1 }
+  });
 </script>
 
