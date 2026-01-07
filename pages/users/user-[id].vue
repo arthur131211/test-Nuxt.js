@@ -4,7 +4,11 @@
 
 <template>
   <div>
-    <h1>User ID: {{ $route.params.id }}</h1>
+    <Head>
+      <Title>User ID: {{ userId }}</Title>
+      <Meta name="description" content="All users" />
+    </Head>
+    <h1>User ID: {{ userId }}</h1>
     <p v-if="data">User: {{ data.firstName }} {{ data.lastName }}</p>
   </div>
 </template>
@@ -15,7 +19,9 @@
   });
 
   const route = useRoute();
-  const userId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id;
+  const routeId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id;
+  // Извлекаем числовой ID из параметра маршрута (убираем префикс "user-")
+  const userId = routeId?.toString().replace('user-', '') || routeId;
 
   const { data } = await useFetch(`https://dummyjson.com/users/${userId}`);
 </script>

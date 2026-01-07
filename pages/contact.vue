@@ -24,6 +24,13 @@
 <script setup lang="ts">
   import { ref } from 'vue';
 
+  useHead({
+    title: 'Contact Us',
+    meta: [
+      {name: 'description', content: 'Contact page for users to reach out'},
+    ],
+  });
+
   const name = ref<string>('');
   const email = ref<string>('');
   const message = ref<string>('');

@@ -9,7 +9,7 @@
             <h5 class="card-tittle">{{ user.firstName }} {{ user.lastName }}</h5>0
             <p class="card-text text-muted">Age: {{ user.age }} | {{ user.gender }}</p>
             <p><strong>Email:</strong>{{ user.email }}</p>
-            <NuxtLink :to="`/users/${user.id}`" class="btn btn-primary">View Profile</NuxtLink>
+            <NuxtLink :to="`/users/user-${user.id}`" class="btn btn-primary">View Profile</NuxtLink>
         </div>
     </div>
 </template>

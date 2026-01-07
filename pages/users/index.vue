@@ -22,6 +22,10 @@
 
 <template>
     <div>
+        <Head>
+            <Title>All users from website</Title>
+            <Meta name="description" content="List of all users on the website" />
+        </Head>
         <h1>All users</h1>
         <ul class="ulli d-flex flex-wrap list-unstyled gap-3 justify-content-between">
             <li class="lili" v-for="user in users" :key="user.id">
